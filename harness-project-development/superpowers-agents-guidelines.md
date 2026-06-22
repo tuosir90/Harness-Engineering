@@ -4,17 +4,17 @@
 
 ## 总原则
 
-- 开始任何对话或任务时，先使用 `superpowers-using-superpowers` 判断应调用哪些 skills。
-- 任何创意、需求、功能、组件、行为修改，在动手前必须使用 `superpowers-brainstorming` 梳理目标、约束、方案和验收标准。
-- 多步骤开发任务，在需求明确后必须使用 `superpowers-writing-plans` 写出可执行计划，再进入实现。
-- 实现功能或修复 bug 时，默认采用 `superpowers-test-driven-development`，先写失败测试，再写最小实现，再验证通过。
+- 开始任何对话或任务时，先使用 `using-superpowers` 判断应调用哪些 skills。
+- 任何创意、需求、功能、组件、行为修改，在动手前必须使用 `brainstorming` 梳理目标、约束、方案和验收标准。
+- 多步骤开发任务，在需求明确后必须使用 `writing-plans` 写出可执行计划，再进入实现。
+- 实现功能或修复 bug 时，默认采用 `test-driven-development`，先写失败测试，再写最小实现，再验证通过。
 - 遇到 bug、测试失败或异常行为时，必须使用 `systematic-debugging`，先定位原因，再提出修复。
-- 声称完成、修复、测试通过、准备提交或 PR 前，必须使用 `superpowers-verification-before-completion` 做最终验证。
+- 声称完成、修复、测试通过、准备提交或 PR 前，必须使用 `verification-before-completion` 做最终验证。
 - 不得跳过 review、测试、验证和收尾步骤；不得只凭推测宣布成功。
 
 ## Skill 使用目标与触发条件
 
-### `superpowers-using-superpowers`
+### `using-superpowers`
 
 目标：建立本次任务的 skill 调用策略，确保 agent 不遗漏必要流程。
 
@@ -28,7 +28,7 @@
 - 如果多个 skill 适用，优先使用流程类 skill，再使用实现类 skill。
 - 用户明确指令优先，但必须说明与 skill 流程的关系。
 
-### `superpowers-brainstorming`
+### `brainstorming`
 
 目标：在实现前把需求、目标、约束、方案、边界和验收标准梳理清楚。
 
@@ -45,7 +45,7 @@
 - 在进入实现或写计划前，先给出设计方案并获得用户认可。
 - 避免擅自增加未确认的功能。
 
-### `superpowers-writing-plans`
+### `writing-plans`
 
 目标：把已确认的需求或设计转成可执行开发计划，让没有上下文的开发者也能按步骤完成。
 
@@ -61,7 +61,7 @@
 - 不允许出现 TBD、TODO、稍后实现、补充测试等占位表达。
 - 计划完成后再进入执行阶段。
 
-### `superpowers-test-driven-development`
+### `test-driven-development`
 
 目标：用测试驱动实现，降低回归和误实现风险。
 
@@ -95,7 +95,7 @@
 - 找到根因后再修复。
 - 修复后必须增加或更新能覆盖该问题的测试。
 
-### `superpowers-using-git-worktrees`
+### `using-git-worktrees`
 
 目标：为较大或有风险的开发工作创建隔离工作区，避免污染当前工作状态。
 
@@ -111,7 +111,7 @@
 - 不覆盖、不回滚用户已有改动。
 - 工作完成后按项目规范合并或清理。
 
-### `superpowers-dispatching-parallel-agents`
+### `dispatching-parallel-agents`
 
 目标：把互不依赖的任务并行分派，提高处理效率。
 
@@ -125,12 +125,12 @@
 - 不把强依赖任务错误并行化。
 - 汇总结果时检查冲突、重复和遗漏。
 
-### `superpowers-subagent-driven-development`
+### `subagent-driven-development`
 
 目标：按计划用 subagent 分任务实现，并在任务之间进行检查。
 
 触发条件：
-- 已有 `superpowers-writing-plans` 生成的实施计划。
+- 已有 `writing-plans` 生成的实施计划。
 - 计划可拆成多个独立任务。
 - 适合每个任务由独立 agent 完成并 review。
 
@@ -140,7 +140,7 @@
 - 确保任务产物符合计划中的接口、测试和文件要求。
 - 汇总后运行整体验证。
 
-### `superpowers-executing-plans`
+### `executing-plans`
 
 目标：在当前会话中按已写好的计划逐步执行。
 
@@ -155,7 +155,7 @@
 - 遇到计划与实际代码不一致时，先更新判断并说明原因。
 - 不跳过检查点。
 
-### `superpowers-requesting-code-review`
+### `requesting-code-review`
 
 目标：在完成实现后主动请求代码审查，发现遗漏、风险和质量问题。
 
@@ -169,7 +169,7 @@
 - 要求 review 关注 bug、回归、边界情况和缺失测试。
 - 根据审查结果决定是否返工。
 
-### `superpowers-receiving-code-review`
+### `receiving-code-review`
 
 目标：理性处理代码审查反馈，不盲从，也不忽视。
 
@@ -185,7 +185,7 @@
 - 不合理或不适用的反馈要说明原因。
 - 修复后重新测试相关行为。
 
-### `superpowers-verification-before-completion`
+### `verification-before-completion`
 
 目标：在宣布完成前提供事实验证，避免未经验证的成功声明。
 
@@ -200,7 +200,7 @@
 - 如果无法验证，必须明确说明原因和剩余风险。
 - 最终回复中包含实际验证结果。
 
-### `superpowers-finishing-a-development-branch`
+### `finishing-a-development-branch`
 
 目标：在开发完成后选择合适的收尾方式。
 
@@ -215,7 +215,7 @@
 - 根据项目流程选择合并、PR 或保留分支。
 - 清理临时文件和无用工作区，但不得删除用户未确认的改动。
 
-### `superpowers-writing-skills`
+### `writing-skills`
 
 目标：创建、修改或验证 Codex/agent skill 时保证结构、触发条件和说明可用。
 
@@ -231,35 +231,64 @@
 - 如有脚本或模板，优先复用并验证。
 - 部署前检查 skill 是否能被正确发现和执行。
 
+### `project-analyzer`
+
+目标：在项目初始化、复刻或理解陌生代码库时，先摸清结构、技术栈、约定和验证方式，再动手。
+
+触发条件：
+- 空目录初始化或项目级改动前。
+- 复刻、重构现有系统，或接手不熟悉的代码库。
+- 需要识别权威事实来源、依赖、构建/测试命令。
+
+执行要求：
+- 先读取现有 harness：`AGENTS.md`、`CLAUDE.md`、README、docs、配置、测试、核心代码。
+- 用代码、测试、manifest 反向验证文档，过期文档不可信。
+- 输出结构、依赖、约定、风险和建议，不在分析阶段擅自改代码或扩范围。
+
+### `security-auditor`
+
+目标：在涉及认证、密钥、外部平台或发布前，系统化审查安全边界，避免凭据泄露和越权。
+
+触发条件：
+- 登录、认证、授权、会话、Cookie、token。
+- 支付、合同、订单、商家或客户数据。
+- 外部平台自动化、RPA、抓包接口、签名。
+- 云端部署、环境变量、密钥、日志、对象存储、发布前安全检查。
+
+执行要求：
+- 按 `references/04-rpa-and-security.md` 的安全红线和默认值逐项核对。
+- 真实密钥只用占位符，写操作有人工确认或隔离资源门禁。
+- 每条安全约束都要有反馈机制（secret scan、依赖检查、权限检查、日志检查），否则不算落地。
+
 ## 推荐执行顺序
 
 ### 新功能或复杂改动
 
-1. `superpowers-using-superpowers`
-2. `superpowers-brainstorming`
-3. `superpowers-writing-plans`
-4. `superpowers-using-git-worktrees`
-5. `superpowers-test-driven-development`
-6. `superpowers-subagent-driven-development` 或 `superpowers-executing-plans`
-7. `superpowers-requesting-code-review`
-8. `superpowers-receiving-code-review`
-9. `superpowers-verification-before-completion`
-10. `superpowers-finishing-a-development-branch`
+1. `using-superpowers`
+2. `brainstorming`
+3. `writing-plans`
+4. `using-git-worktrees`
+5. `test-driven-development`
+6. `subagent-driven-development` 或 `executing-plans`
+7. `requesting-code-review`
+8. `receiving-code-review`
+9. `verification-before-completion`
+10. `finishing-a-development-branch`
 
 ### Bug 修复
 
-1. `superpowers-using-superpowers`
+1. `using-superpowers`
 2. `systematic-debugging`
-3. `superpowers-test-driven-development`
-4. `superpowers-verification-before-completion`
-5. 必要时使用 `superpowers-requesting-code-review`
+3. `test-driven-development`
+4. `verification-before-completion`
+5. 必要时使用 `requesting-code-review`
 
 ### 多任务并行
 
-1. `superpowers-using-superpowers`
-2. `superpowers-dispatching-parallel-agents`
+1. `using-superpowers`
+2. `dispatching-parallel-agents`
 3. 各任务按需要使用 `systematic-debugging`、`test-driven-development` 或 `executing-plans`
-4. 汇总后使用 `superpowers-verification-before-completion`
+4. 汇总后使用 `verification-before-completion`
 
 ## 完成标准
 

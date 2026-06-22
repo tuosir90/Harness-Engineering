@@ -69,6 +69,8 @@
 
 ## 架构决策记录
 
+先在 `docs/architecture.md` 落地具体技术栈：语言、运行时、前端框架、客户端壳、后端、数据库、关键库和包管理器的实际名称与版本，并把同一份当前栈（精简版）同步进 `AGENTS.md` 的技术栈栏。
+
 当存在关键取舍时，写入 `docs/architecture.md` 或 ADR：
 
 - 为什么选择 Web、Tauri、Electron、纯脚本或云服务。

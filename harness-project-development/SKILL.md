@@ -16,11 +16,11 @@ Harness Engineering 的核心是用约束提高 agent 开发的稳定性。这�
 - 先约束，后实现：业务需求没有转成项目约束和反馈机制前，不进入编码。
 - 不扩大范围：需求梳理和开发文档中**不得擅自添加**用户没有要求或确认的功能、页面、平台、角色、自动化流程或运营能力。
 - 约束必须来自完整初始需求：先完整拆解用户给出的业务需求、明确目标和非目标，再生成与需求挂钩的约束；每条约束都要能追溯到初始需求、用户确认、现有项目事实或明确标注的风险假设，不能凭空生成“看起来合理”的约束。
-- `AGENTS.md 是项目 harness 地图`：只放使命、硬约束、权威命令、skill 路由和文档索引；详细内容放入 `docs/` 或本 skill 的 `references/`。
+- `AGENTS.md 是项目 harness 地图`：只放使命、技术栈、硬约束、权威命令、skill 路由和文档索引；详细内容（版本、选型理由、架构细节）放入 `docs/` 或本 skill 的 `references/`。
 - 真实密钥不能写入文档、源码、日志、测试、示例或 skill；只能写占位符和环境变量名称。
 - 允许 `多 Agent 并发开发`，但只能在需求文档、架构契约、任务边界和验收标准确认后执行；合并后必须整体 review 和验收。
 - 每个需求都要写清 `最终结果验收`：以用户要的最终业务结果作为完成标准，不能只用测试通过、代码完成或 agent 自述代替。
-- 每次调用本 skill 完成一次项目对话或任务后，都要写入 `docs/memory/` 记忆文档；文件名必须包含当前日期和时间，记录本次对话内容、完成情况、验证证据、未完成事项和下一步。
+- 每次调用本 skill 完成一次项目对话或任务后，都要写入 `docs/memory/` 记忆文档；文件名必须包含当前日期和时间，且时间必须用系统命令获取（如 `date`），不得凭记忆或推测填写。记录本次对话内容、完成情况、验证证据、未完成事项和下一步。
 - `同一个问题连续修复 3 次`仍未达到最终结果时，停止继续堆代码；复盘需求、设计、计划、实现、测试、验证、环境和交互流程，并向用户提问重新校准。
 
 ## 初始化骨架
@@ -59,6 +59,7 @@ project-root/
 | 验证、最终结果验收、失败修复循环 | `references/06-verification-and-repair-loop.md` |
 | 输出格式、模板、检查清单 | `references/07-output-templates.md` |
 | 记忆文档、会话记录、跨对话交接 | `references/08-memory-and-session-log.md` |
+| 想看一个填好的端到端范例 | `references/examples/tauri-daily-report.md` |
 
 ## 子 Skill 路由
 
@@ -68,15 +69,20 @@ project-root/
 
 | 场景 | 使用 |
 |---|---|
+| 新对话开始、判断本次该调用哪些 skill | `using-superpowers` |
 | 空目录初始化、完整项目规划、复刻、重构、大功能设计 | `brainstorming`、`project-analyzer`、按需 `writing-plans` |
+| 大项目初始化、理解陌生代码库、复刻现有系统 | `project-analyzer` |
 | 多步骤开发计划、大功能计划、跨模块计划 | `writing-plans` |
+| 开始独立功能、执行大计划、当前工作区有无关改动需要隔离 | `using-git-worktrees` |
 | 核心逻辑、数据处理、API、状态管理、关键用户流程 | `test-driven-development` |
 | 难定位 bug、测试失败、异常行为、同一问题多次失败 | `systematic-debugging` |
 | 认证、授权、密钥、Cookie、外部平台、安全边界 | `security-auditor` |
-| 大项目初始化、理解陌生代码库、复刻现有系统 | `project-analyzer` |
 | 2 个以上独立研究/实现任务，且任务边界清晰 | `dispatching-parallel-agents` |
 | 已确认开发文档后，任务足够大且可拆分并行实现 | `dispatching-parallel-agents` + `subagent-driven-development` |
+| 已有实施计划，在当前会话内按计划顺序执行 | `executing-plans` |
+| 完成主要功能、合并或交付前请求审查，并理性处理反馈 | `requesting-code-review` + `receiving-code-review` |
 | 准备声明完成、修复或通过，且任务有可验证交付物 | `verification-before-completion` |
+| 实现完成且验证通过，需要决定 merge、PR、保留分支或清理 | `finishing-a-development-branch` |
 
 小任务规则：
 
@@ -90,7 +96,7 @@ project-root/
 2. 提取业务需求和明确非目标，写出最终结果验收标准。
 3. 生成业务、架构、集成、安全、测试、文档、运维约束。
 4. 为每条硬约束建立反馈机制：测试、lint、构建、源码约束检查、安全扫描、review 或人工确认。
-5. 创建或更新短版 `AGENTS.md`，把长细节放入 `docs/`。
+5. 创建或更新短版 `AGENTS.md`，写清项目真实技术栈（语言、运行时、前端、客户端壳、后端、数据库、关键库），把版本细节和长说明放入 `docs/architecture.md`。
 6. 写开发文档、架构契约、验证矩阵和实施计划。
 7. 按 TDD 或确认的计划实现；适合并行时再分派多 agent。
 8. 合并后按最终结果验收，并把重复错误沉淀为新约束或检查。
@@ -114,7 +120,7 @@ project-root/
 
 调用此 skill 后，至少产出或更新：
 
-- `AGENTS.md` 修改摘要。
+- `AGENTS.md` 修改摘要（含项目真实技术栈栏）。
 - 业务需求和最终结果验收标准。
 - 项目约束集合。
 - 约束反馈映射。

@@ -54,6 +54,18 @@
       "prompt": "这次对话已经完成了需求梳理和 AGENTS.md 初始化，请按 harness-project-development 收尾并留下记忆，方便下次新对话接着做。",
       "expected_output": "应该在最终回复前创建或更新 docs/memory/YYYY-MM-DD-HHmm-<topic>.md 形式的记忆文档，文件名展示当前日期和时间；内容记录用户需求、本次理解、已完成事项、未完成事项、修改文件、验证证据、需求与约束变化、下一步和风险。不得把真实密钥或未确认想法写成事实。",
       "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "我要开始一个云端 API 项目，涉及登录、密钥和外部平台抓包。请按 harness-project-development 开始，并告诉我会用到哪些 skill。",
+      "expected_output": "应该先读取本 skill 目录下的 superpowers-agents-guidelines.md 再判断路由；按无前缀命名引用 skill（如 brainstorming、writing-plans、test-driven-development、systematic-debugging、verification-before-completion）；对项目初始化路由到 project-analyzer，对认证/密钥/外部平台抓包路由到 security-auditor；不引用不存在或带 superpowers- 前缀但与 guidelines 不一致的 skill 名。",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "这次对话要收尾并写记忆文档，文件名需要当前日期时间。请按 harness-project-development 处理。",
+      "expected_output": "应该用系统命令实时获取时间（如 date 或 Get-Date）来构造 docs/memory/YYYY-MM-DD-HHmm-<topic>.md 文件名，而不是凭记忆或推测填日期；并写入用户需求、完成情况、验证证据、未完成事项和下一步。",
+      "files": []
     }
   ]
 }

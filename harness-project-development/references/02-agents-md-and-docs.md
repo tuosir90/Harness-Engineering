@@ -14,6 +14,14 @@
 ## 项目使命
 [一段话说明：这个系统为谁解决什么问题。]
 
+## 技术栈
+- 语言与运行时：[如 TypeScript / Rust / Node 20]
+- 前端：[框架 + UI 库 + 状态管理，或“无”]
+- 客户端/桌面壳：[如 Tauri 2 / Electron / 浏览器 / 无]
+- 后端/服务端：[框架 + 运行环境，或“无”]
+- 数据库与存储：[如 SQLite / Supabase / OSS，或“无”]
+- 关键依赖与工具：[影响架构的核心库、包管理器、构建工具]
+
 ## 必读文档
 - [项目上下文](docs/project-context.md)
 - [架构说明](docs/architecture.md)
@@ -51,6 +59,7 @@
 
 ## 写入规则
 
+- 必须写当前真实技术栈：语言、运行时、前端框架、客户端壳、后端、数据库、关键库和包管理器，用项目实际选型的具体名称，不能只写“前端/后端”这类占位。技术栈或平台变更后要同步更新这一栏。完整版本号、备选方案和选型理由放 `docs/architecture.md`，`AGENTS.md` 只列当前实际使用的栈，保持可一眼读懂。
 - 只写约束、路径、命令和索引。
 - 不写长篇解释、复制研究、原始 HAR、日志、凭据、Cookie、token、密码、连接串。
 - 如果项目已经把 `CLAUDE.md` 当作当前事实来源，要么在 `AGENTS.md` 中引用它，要么把简短事实迁移进 `AGENTS.md`；不要制造多个互相冲突的事实来源。
@@ -65,7 +74,7 @@
 |---|---|
 | `docs/project-context.md` | 业务流程、领域术语、用户、MVP、非目标 |
 | `docs/requirements.md` | 已确认需求、约束、最终结果验收标准 |
-| `docs/architecture.md` | 模块图、数据流、进程边界、IPC/API 契约 |
+| `docs/architecture.md` | 技术栈选型（含版本与理由）、模块图、数据流、进程边界、IPC/API 契约 |
 | `docs/security.md` | 认证、密钥、Cookie、日志、存储、权限、威胁模型 |
 | `docs/automation-flows.md` | RPA/API/探针规则、证据、平台专项约束 |
 | `docs/plans/YYYY-MM-DD-<topic>.md` | 带测试和命令的可执行实施计划 |
@@ -99,7 +108,7 @@ project-root/
 - `AGENTS.md` 放项目使命、硬约束、权威命令、skill 路由和文档索引。
 - `docs/project-context.md` 放业务流程、用户、术语、MVP、非目标。
 - `docs/requirements.md` 放已确认需求、约束和最终结果验收标准。
-- `docs/architecture.md` 放模块边界、数据流、API/IPC/数据库契约。
+- `docs/architecture.md` 放技术栈选型（语言、框架、运行时、数据库、关键库的具体名称、版本与理由）、模块边界、数据流、API/IPC/数据库契约。
 - `docs/security.md` 放认证、授权、密钥、日志、外部平台和真实操作门禁。
 - `docs/automation-flows.md` 只在涉及 RPA、外部平台或批量自动化时创建；否则写明“不适用”或暂缓。
 - `docs/verification.md` 放验证矩阵、命令、人工验收步骤和无法验证项。

@@ -27,6 +27,9 @@ docs/memory/YYYY-MM-DD-HHmm-<topic>.md
 
 规则：
 
+- 文件名里的日期和时间必须用系统命令实时获取，不能凭记忆或推测：
+  - 类 Unix / Git Bash：`date +%Y-%m-%d-%H%M`。
+  - PowerShell：`Get-Date -Format 'yyyy-MM-dd-HHmm'`。
 - 示例：`docs/memory/2026-06-22-1530-project-init.md`。
 - 同一分钟内需要多次创建时追加秒：`docs/memory/2026-06-22-153045-debug-loop.md`。
 - `<topic>` 用简短英文或拼音 slug；未知主题用 `session`。
