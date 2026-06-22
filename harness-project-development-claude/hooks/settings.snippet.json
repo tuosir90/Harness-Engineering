@@ -1,0 +1,16 @@
+{
+  "_comment": "Merge into the target project's .claude/settings.json. Replace <ABS_PATH> with the absolute path to this skill folder. The Stop hook blocks 'done' until a docs/memory/ file was written this session; set HARNESS_MEMORY_ENFORCE=0 in env to make it advisory.",
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python <ABS_PATH>/hooks/check-memory-doc.py"
+          }
+        ]
+      }
+    ]
+  }
+}

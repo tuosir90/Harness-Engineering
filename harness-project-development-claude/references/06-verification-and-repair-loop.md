@@ -71,3 +71,13 @@
 ```
 
 验证失败时，不要改验收标准来适配实现；先定位根因，再决定修复、改计划或向用户确认。
+
+## 可运行的约束验证脚手架
+
+约束反馈映射只是表格；要让它有牙齿，必须落成项目里能跑的脚本，否则约束只是 prose。初始化或新增硬约束时：
+
+- 复制 `references/templates/verify.py` 到目标项目的 `scripts/verify.py`。
+- 参照 `references/templates/constraints.example.json`，在目标项目建立 `docs/constraints.json`，把每条硬约束写成 `{id, constraint, check, evidence}`；`check` 是退出码 0 表示通过的命令。
+- 把 `python scripts/verify.py` 写入 harness 地图的权威命令和验证矩阵，作为声明完成前必跑的门禁。
+- 任何没有 `check` 命令的约束，verify 会标为 UNENFORCED 并使整体失败——这正是“约束没有反馈机制就不算落地”的机械兑现。
+- Claude Code 可把 `python scripts/verify.py` 接入 Stop hook（见本 skill 的 `hooks/`），让“声明完成前必须验证”由 harness 强制，而非靠 agent 自觉。

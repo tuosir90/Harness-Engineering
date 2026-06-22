@@ -129,6 +129,7 @@ project-root/
 - 详细文档地图。
 - 架构契约或待补契约。
 - 实施计划和验证矩阵。
+- 可运行的约束验证脚手架：`scripts/verify.py` + `docs/constraints.json`（把约束反馈映射落成能跑的检查，见 `references/templates/`）；Claude Code 可接入 Stop hook 强制执行。
 - 开放风险与下一步交接。
 - `docs/memory/` 中带时间文件名的本次对话记忆文档。
 
